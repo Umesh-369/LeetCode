@@ -10,20 +10,17 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-      ListNode temp=head;
-      Stack<Integer> st=new Stack<>();
-      while(temp!=null){
-         st.push(temp.val);
-         temp=temp.next;
-      }   
-     
-     temp=head;
-      while(!st.isEmpty()){
-         if(st.pop()!=temp.val){
-            return false;
-         }
-         temp=temp.next;
-      }
-      return true;
+     ArrayList<Integer> li=new ArrayList<>();
+     ListNode temp=head;
+     while(temp!=null){
+        li.add(temp.val);
+        temp=temp.next;
+     }   
+   ArrayList<Integer> reverse=new ArrayList<>(li);
+   Collections.reverse(reverse);
+
+     if (li.equals(reverse))return true;
+
+     return false;
     }
 }
